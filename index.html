@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram — Лента и сторис</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'story-pink': '#E1306C',
+        'story-purple': '#C13584',
+        'story-orange': '#F77737',
+        'like-red': '#FF3040',
+        'light-primary': '#004E9F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066CC',
+        'light-on-primary-container': '#DFE8FF',
+        'light-secondary': '#AD2274',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE67B6',
+        'light-on-secondary-container': '#6B0044',
+        'light-tertiary': '#8B3400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B34500',
+        'light-on-tertiary-container': '#FFE2D7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C22',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8D9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F1',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DEE2F1',
+        'light-on-surface-variant': '#414753',
+        'light-outline': '#727784',
+        'light-outline-variant': '#E1E2EB',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#AAC7FF',
+        'dark-primary': '#AAC7FF',
+        'dark-on-primary': '#002F65',
+        'dark-primary-container': '#0066CC',
+        'dark-on-primary-container': '#DFE8FF',
+        'dark-secondary': '#FFAFD2',
+        'dark-on-secondary': '#63003F',
+        'dark-secondary-container': '#93025F',
+        'dark-on-secondary-container': '#FF9ECA',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#B34500',
+        'dark-on-tertiary-container': '#FFE2D7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131A',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#10131A',
+        'dark-surface-dim': '#10131A',
+        'dark-surface-bright': '#363940',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#414753',
+        'dark-on-surface-variant': '#C1C6D5',
+        'dark-outline': '#8B919E',
+        'dark-outline-variant': '#414753',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+        'dark-inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg h-14 flex items-center justify-between">
+      <a href="#top" aria-label="Instagram" class="flex items-center text-light-on-surface">
+        <svg viewBox="0 0 112 32" class="h-7 w-auto fill-current" aria-hidden="true">
+          <text x="0" y="24" font-family="&#39;Instrument Sans&#39;, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.6">Instagram</text>
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Уведомления" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">favorite</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error border border-light-surface"></span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Сообщения Директ" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">chat_bubble_outline</span>
+          <span class="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 rounded-full bg-light-error text-light-on-error flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm leading-none">3</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stories Tray -->
+    <section aria-label="Истории" class="border-b border-light-outline-variant bg-light-surface py-gutter-md">
+      <div class="flex items-start gap-gutter-md overflow-x-auto no-scrollbar px-gutter-md">
+
+        <!-- Current User Story -->
+        <div class="flex flex-col items-center gap-gutter-xs shrink-0 w-18">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Добавить историю" class="relative w-16 h-16 rounded-full shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuY2SLZnq39oigWCryfs4ixpgkLXHOWWyUSeaAEA4myufPuVdJaDUXIyyrsZd53R5wQvK-7az2evR0AgAm8VHGB3zFzWPQXU2bJba9chdW-MXVWRdvOsp0CX0X4aW9ycUxJbzSaieO3_lMVw6-2DPvc-Sg0CjZyywv0feT7ChY0gKnbwdGXetAb1Zf5BkMY0qS_AtcV3ZR5eGHnNIPcGXSv4poScVPlcbJ3w_4h5OgDHekSA" alt="Ваш профиль" class="w-full h-full rounded-full object-cover border border-light-outline-variant bg-light-surface-container">
+            <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-light-primary text-light-on-primary border-2 border-light-surface flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-body-sm">add</span>
+            </span>
+          </button>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">Ваша история</span>
+        </div>
+
+        <!-- Friend Story 1 -->
+        <button type="button" class="flex flex-col items-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <div data-component-id="avatar-story-ring" data-component-type="avatar" data-component-variant="image" role="img" aria-label="История alina.k" class="w-16 h-16 p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0 flex items-center justify-center">
+            <div class="w-full h-full p-0.5 rounded-full bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnLtva0mibbZfVC-k2DQ99j6oXgyfwxiry9VaIQC4-8Py69B6kN7ECD_eIhd_FrblxoupXhBIF-5Jww_tkYmZB_S1Bwmn7_eV6p_2gadi354QDHGMQl006ZtoeotXlPFxdW3oFB3rFHstgltSVeDMQtLT6Q7lMPZ_DXtGGKsQMEHpNbvoOm6ZfjCCttpbuEtuyBboyI-oJp5sPX8mAPKW20NucdhPQ__wNeLn-LyolVGwk7_Y" alt="alina.k" class="w-full h-full rounded-full object-cover bg-light-surface-container">
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-center">alina.k</span>
+        </button>
+
+        <!-- Friend Story 2 -->
+        <button type="button" class="flex flex-col items-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <div data-component-id="avatar-story-ring" data-component-type="avatar" data-component-variant="image" role="img" aria-label="История misha_ph" class="w-16 h-16 p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0 flex items-center justify-center">
+            <div class="w-full h-full p-0.5 rounded-full bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCio65aTjdAB53L8OX8cG0y0C1Ks2nQLXodwSey37ICWP_C0ZQZHDNs9mSPQQUW0QtvQ2YPsuOc1cZmx8ySv0Q4AXLkja-mi9SX4MUenLC-H_31NMCSzg3akbgNt_7fNgHkAVe-raLbSjhfre-HYGTaaU32EQRvraXcO-zI0shy0x6_blFuDWzAnUdSHS4kSe5uWjTRvy3Opu393zkL7ZxPwkVikqpRowaXvl4c7QB9N93g2lYl" alt="misha_ph" class="w-full h-full rounded-full object-cover bg-light-surface-container">
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-center">misha_ph</span>
+        </button>
+
+        <!-- Friend Story 3 -->
+        <button type="button" class="flex flex-col items-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <div data-component-id="avatar-story-ring" data-component-type="avatar" data-component-variant="image" role="img" aria-label="История kofe.lab" class="w-16 h-16 p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0 flex items-center justify-center">
+            <div class="w-full h-full p-0.5 rounded-full bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMi3wFdihJNif6nkn6phxAXF9FcdC7UYika3SAFZNFI4Ihd5L0GFmRPhmDm7U_F-RHyLwyDTDjWcX7XQiNmVpK15z6unAnvYvCSt9zlZX5zazhZnq6DT7eilPaW_NPJlVY7E3XGYyrkWq3iGSb1NvU_rb1zqeBT7EEo2GdbHh86V7zyMME2B54nkILsjKJSVJhOL8WkneRQfmjJ47mdrvyOXGYefi1etJVtYySWEd4KlcD0g" alt="kofe.lab" class="w-full h-full rounded-full object-cover bg-light-surface-container">
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-center">kofe.lab</span>
+        </button>
+
+        <!-- Friend Story 4 -->
+        <button type="button" class="flex flex-col items-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <div data-component-id="avatar-story-ring" data-component-type="avatar" data-component-variant="image" role="img" aria-label="История artem.v" class="w-16 h-16 p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0 flex items-center justify-center">
+            <div class="w-full h-full p-0.5 rounded-full bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN9qk3IC8rIQsSt045NuDun_HQ5cd4rTGve-Q6sgRcKpgkUKsAQgq0nKYEEr8fy0U9pwBKNAQjpjzA3rehMZ3x3YDq3K_zbWkcjPyVZNjP5HMlZho_OIG0QlFQ-_xo4ZEhFATza-TBaM2ni8K9wSN9yrW9k6WNGR07JwdaExI5f_iqNaT3r97p9m5qVHj9s-McQOEKi41oZdyiQY6qkSlSG3sN_kPx81yqiE40vZN3li_EKZA" alt="artem.v" class="w-full h-full rounded-full object-cover bg-light-surface-container">
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-center">artem.v</span>
+        </button>
+
+        <!-- Friend Story 5 -->
+        <button type="button" class="flex flex-col items-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <div data-component-id="avatar-story-ring" data-component-type="avatar" data-component-variant="image" role="img" aria-label="История lera_design" class="w-16 h-16 p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0 flex items-center justify-center">
+            <div class="w-full h-full p-0.5 rounded-full bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcGKQerA0xAQJrf9d6EZ3b0rnWWE-jjMcMYeA0crpsJIVT-H9zDIIlSHklrC3kF0gxdRYwGt7LJaXgzz7ZyRX3wqqkvNnleAbLSX-JiNxEsAjZwWTVZiNQRgQ8RmdZ5PucUSFb83piBvaDnoc0nyj6QfcuImA51cZ9M15j9kMIt1J3M8fmoQJIZavvOmbvdxz49-VKsWgOCNQ1dQBvOVymRVsuUZzgcJfNdqg9hIcaZ5Tc0YM" alt="lera_design" class="w-full h-full rounded-full object-cover bg-light-surface-container">
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-center">lera_design</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Main Feed -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- Post 1 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface border-b border-light-outline-variant pb-gutter-lg">
+        <!-- Post Header -->
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="p-0.5 rounded-full bg-gradient-to-tr from-story-orange via-story-pink to-story-purple shrink-0">
+              <div class="p-0.5 rounded-full bg-light-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnLtva0mibbZfVC-k2DQ99j6oXgyfwxiry9VaIQC4-8Py69B6kN7ECD_eIhd_FrblxoupXhBIF-5Jww_tkYmZB_S1Bwmn7_eV6p_2gadi354QDHGMQl006ZtoeotXlPFxdW3oFB3rFHstgltSVeDMQtLT6Q7lMPZ_DXtGGKsQMEHpNbvoOm6ZfjCCttpbuEtuyBboyI-oJp5sPX8mAPKW20NucdhPQ__wNeLn-LyolVGwk7_Y" alt="alina.k" class="w-8 h-8 rounded-full object-cover bg-light-surface-container">
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">alina.k</span>
+                <span class="material-symbols-outlined text-body-sm text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Подтверждённый аккаунт">verified</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Санкт-Петербург</span>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Действия с публикацией" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <!-- Post Media -->
+        <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden select-none post-media" data-post-id="1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV-KxV45tNtdki1EY5zZZsXnAXVHV5cyB7fVAgPpuMAZBJcGFGpQmQxryUeiwNrULSgUZgOMFJZ71pkJRDXdKWwvNMRomewQa5kRTar8IFGp99Kz60zsxq7bMA3QUCz78eBFAjcBT5dxFtzZWmQBHbrKVBhU9kY4AWZyGyWcmrCh-84hxMowz4NBzCmaP87tjFY11HKUb9Fi1yVluxhO9NXOEAUoMCMa9Aqyq4O6OqA62aNi3NmDCG8XgdQ4s" alt="Утренний капучино и круассан на деревянном столе в солнечном свете" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Нравится" aria-pressed="false" data-like-btn="1" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">favorite</span>
+            </button>
+            <button type="button" aria-label="Комментировать" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">mode_comment</span>
+            </button>
+            <button type="button" aria-label="Поделиться" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">send</span>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Сохранить" aria-pressed="false" data-save-btn="1" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">bookmark</span>
+          </button>
+        </div>
+
+        <!-- Likes & Caption -->
+        <div class="px-gutter-md flex flex-col gap-gutter-xs pt-gutter-xs">
+          <p class="font-body text-body-md text-light-on-surface tabular-nums">
+            <span data-design-text-token="body-md">Нравится </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">misha_ph</span>
+            <span data-design-text-token="body-md"> и ещё </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-like-count="1">1 248</span>
+          </p>
+
+          <p class="font-body text-body-md text-light-on-surface text-pretty">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">alina.k</span>
+            <span data-design-text-token="body-md"> Утренний свет на Петроградке, который не хочется пропускать. #питер #утро</span>
+          </p>
+
+          <button type="button" class="text-left font-body text-body-md text-light-on-surface-variant">
+            <span data-design-text-token="body-md">Посмотреть все комментарии (42)</span>
+          </button>
+
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 часа назад</span>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface border-b border-light-outline-variant pb-gutter-lg">
+        <!-- Post Header -->
+        <header class="flex items-center justify-between px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Аватар kofe.lab" class="w-9 h-9 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMi3wFdihJNif6nkn6phxAXF9FcdC7UYika3SAFZNFI4Ihd5L0GFmRPhmDm7U_F-RHyLwyDTDjWcX7XQiNmVpK15z6unAnvYvCSt9zlZX5zazhZnq6DT7eilPaW_NPJlVY7E3XGYyrkWq3iGSb1NvU_rb1zqeBT7EEo2GdbHh86V7zyMME2B54nkILsjKJSVJhOL8WkneRQfmjJ47mdrvyOXGYefi1etJVtYySWEd4KlcD0g" alt="kofe.lab" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">kofe.lab</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Москва, Патриаршие</span>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Действия с публикацией" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <!-- Post Media -->
+        <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden select-none post-media" data-post-id="2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdZe7TVFA2P2vsseryGpBgAAcVEiibxxpr8F4EaC0GBQUtNNGobySbZEZqJbr-WSGqMYlcrubtPPQ7cDTmV57U--jtIlXKgdSmMj4ci7piR42xKGfDVvO8W5hPYMd9EBiMqVwR9TaLA7yvHq6xScENkhUVs-TbV-0393-vTgnAzoBBK1MVMD0QBeMXw41fCBGW2AM6v98ndHIUxWFkgh3iUSu3l7lENoNM4tKGQrtcjzqV8KFO_5i4FngjrjtngF8" alt="Современный фасад здания в тёплом закатном свете с чёткими геометрическими тенями" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Нравится" aria-pressed="true" data-like-btn="2" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-like-red transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </button>
+            <button type="button" aria-label="Комментировать" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">mode_comment</span>
+            </button>
+            <button type="button" aria-label="Поделиться" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">send</span>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Сохранить" aria-pressed="false" data-save-btn="2" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-90">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">bookmark</span>
+          </button>
+        </div>
+
+        <!-- Likes & Caption -->
+        <div class="px-gutter-md flex flex-col gap-gutter-xs pt-gutter-xs">
+          <p class="font-body text-body-md text-light-on-surface tabular-nums">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-like-count="2">842</span>
+            <span data-design-text-token="body-md"> отметки «Нравится»</span>
+          </p>
+
+          <p class="font-body text-body-md text-light-on-surface text-pretty">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">kofe.lab</span>
+            <span data-design-text-token="body-md"> Новые линии и тени в центре. Заходите на фильтр до 21:00.</span>
+          </p>
+
+          <button type="button" class="text-left font-body text-body-md text-light-on-surface-variant">
+            <span data-design-text-token="body-md">Посмотреть все комментарии (19)</span>
+          </button>
+
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 часов назад</span>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Основная навигация" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant h-14 px-gutter-lg flex items-center justify-between">
+      <a href="#feed" aria-label="Лента" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      </a>
+      <a href="#explore" aria-label="Поиск" class="inline-flex items-center justify-center w-10 h-10 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">search</span>
+      </a>
+      <button type="button" aria-label="Создать публикацию" class="inline-flex items-center justify-center w-10 h-10 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add_box</span>
+      </button>
+      <a href="#reels" aria-label="Reels" class="inline-flex items-center justify-center w-10 h-10 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">smart_display</span>
+      </a>
+      <a href="#profile" aria-label="Профиль" class="inline-flex items-center justify-center w-10 h-10">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuY2SLZnq39oigWCryfs4ixpgkLXHOWWyUSeaAEA4myufPuVdJaDUXIyyrsZd53R5wQvK-7az2evR0AgAm8VHGB3zFzWPQXU2bJba9chdW-MXVWRdvOsp0CX0X4aW9ycUxJbzSaieO3_lMVw6-2DPvc-Sg0CjZyywv0feT7ChY0gKnbwdGXetAb1Zf5BkMY0qS_AtcV3ZR5eGHnNIPcGXSv4poScVPlcbJ3w_4h5OgDHekSA" alt="Профиль" class="w-7 h-7 rounded-full object-cover border border-light-outline-variant">
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      function parseCount(text) {
+        return parseInt(text.replace(/\s+/g, ''), 10) || 0;
+      }
+      function formatCount(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      document.querySelectorAll('[data-like-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var postId = btn.getAttribute('data-like-btn');
+          var countEl = document.querySelector('[data-like-count="' + postId + '"]');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          var current = countEl ? parseCount(countEl.textContent) : 0;
+
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('text-like-red');
+            btn.classList.add('text-light-on-surface');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            if (countEl) countEl.textContent = formatCount(Math.max(0, current - 1));
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('text-light-on-surface');
+            btn.classList.add('text-like-red');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            if (countEl) countEl.textContent = formatCount(current + 1);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-save-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
